@@ -1,0 +1,371 @@
+// custom.scss — estilos custom alem do bslib.
+// As cores vem de variaveis Sass injetadas por theme.R (fonte: globals.R).
+// Expostas aqui como CSS custom properties para permitir troca de paleta
+// editando um unico ponto (globals.R + este arquivo).
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-dark: #{$color-primary-dark};
+  --color-primary-medium: #{$color-primary-medium};
+  --color-accent-green: #{$color-accent-green};
+  --color-accent-yellow: #{$color-accent-yellow};
+  --color-accent-orange: #{$color-accent-orange};
+  --color-neutral: #{$color-neutral};
+  --color-negative: #{$color-negative};
+  --color-bg-soft: #{$color-bg-soft};
+  --color-border: #{$color-border};
+}
+
+body {
+  background-color: var(--color-bg-soft);
+  font-size: 13px;
+}
+
+// ----- Loader inicial do app -----
+.app-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(242, 242, 242, 0.96));
+  backdrop-filter: blur(2px);
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+
+  &.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .app-loading-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 24px 28px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(48, 38, 129, 0.12);
+  }
+
+  .app-loading-spinner {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    border: 4px solid rgba(48, 38, 129, 0.14);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: app-loading-spin 0.85s linear infinite;
+  }
+
+  .app-loading-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .app-loading-subtitle {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--color-neutral);
+  }
+}
+
+@keyframes app-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ----- Skip-link de acessibilidade -----
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 1100;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 0 0 4px 0;
+
+  &:focus {
+    left: 0;
+  }
+}
+
+// ----- Marca na barra de titulos -----
+.app-navbar-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.app-navbar-brand {
+  height: 54px;
+  width: auto;
+}
+
+// ----- Cabecalho institucional -----
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 24px;
+  background: #fff;
+  border-bottom: 3px solid var(--color-primary);
+
+  .app-header-titles {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    align-items: flex-start;
+  }
+
+  .app-header-family {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-neutral);
+  }
+
+  .app-header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .app-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .app-header-actions-separator {
+    width: 1px;
+    height: 24px;
+    background: var(--color-border);
+  }
+}
+
+// ----- Rodape institucional -----
+.app-footer {
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1020;
+  padding: 14px 24px;
+  background: #fff;
+  color: var(--color-neutral);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -6px 18px rgba(48, 38, 129, 0.08);
+
+  .app-footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 11px;
+    gap: 2px;
+  }
+
+  .app-footer-source {
+    color: var(--color-neutral);
+  }
+
+  .app-footer-version {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+}
+
+.bslib-page-navbar > .container-fluid {
+  padding-bottom: 84px;
+}
+
+// ----- Sidebar de filtros (cada modulo tem a sua) -----
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-neutral);
+}
+
+// ----- Aba ativa -----
+.navbar .nav-link.active {
+  color: var(--color-primary) !important;
+  font-weight: 700;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+// Item de nav_menu selecionado dentro do dropdown.
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+// ----- Cabecalho de secao / grafico -----
+.section-header {
+  margin: 18px 0 8px;
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+  }
+
+  .section-subtitle {
+    font-size: 11px;
+    color: var(--color-neutral);
+    margin: 2px 0 0;
+  }
+}
+
+// ----- Linha e cards de KPI -----
+// auto-fit: acomoda linhas de 3 ou 4 KPIs (varia por modulo) sem classe extra.
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 12px;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 6px;
+  padding: 14px 16px;
+
+  .kpi-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-neutral);
+  }
+
+  .kpi-info {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    color: var(--color-neutral);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+    cursor: help;
+  }
+
+  .kpi-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.1;
+    margin-top: 4px;
+  }
+
+  .kpi-detail {
+    font-size: 11px;
+    color: var(--color-neutral);
+    margin-top: 2px;
+  }
+}
+
+// ----- Paginacao da curva ABC (cabecalho do card) -----
+.abc-paginacao {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-width: 110px;
+  text-align: center;
+}
+
+// ----- Interpretacao de indicadores (Gini, IHH, ABC) -----
+.gini-interpretacao {
+  font-size: 13px;
+  color: var(--color-neutral);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+// ----- Tabelas (reactable) -----
+.Reactable {
+  font-size: 12px;
+
+  .rt-th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--color-neutral);
+    background: var(--color-bg-soft);
+  }
+}
+
+// ----- Paginas de conteudo (Notas Tecnicas, Sobre) -----
+.content-page {
+  max-width: 900px;
+}
+
+.content-md {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 24px 28px;
+
+  h1, h2, h3 {
+    color: var(--color-primary);
+  }
+
+  h2 {
+    font-size: 18px;
+    border-bottom: 2px solid var(--color-bg-soft);
+    padding-bottom: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 12px 16px;
+
+    .app-header-actions {
+      width: 100%;
+      margin-left: 0;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+  }
+
+  .app-navbar-brand {
+    height: 42px;
+  }
+
+  .app-footer {
+    padding: 12px 16px;
+  }
+}

@@ -1,0 +1,6 @@
+# Configuracao local do Shiny Server para este painel (Secao 15.1 do prompt).
+# Sobrescreve o comportamento global do servidor (app_idle_timeout 0),
+# fazendo sessoes deste painel expirarem em 15 minutos.
+app_idle_timeout 900;
+app_init_timeout 60;
+simple_scheduler 20;

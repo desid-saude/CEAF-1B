@@ -1,0 +1,35 @@
+# R
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj.user
+
+# renv — versiona o lockfile e o activate, ignora a biblioteca local
+renv/library/
+renv/local/
+renv/cellar/
+renv/staging/
+renv/python/
+renv/sandbox/
+
+# Logs
+*.log
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Dados gerados — reproduziveis via data-raw/prepare_data.R a partir dos CSV.
+inst/data/*.parquet
+
+# ATENCAO: inst/data/br_uf.geojson NAO e ignorado de proposito. Sua geracao
+# exige o pacote sf (GDAL/GEOS/PROJ), que nao esta disponivel no servidor de
+# producao. O arquivo e versionado para que o deploy nao dependa dessas libs;
+# so precisa ser regerado (localmente, com sf) se a malha do IBGE mudar.
+
+# Cache do sass compilado
+app_cache/
+
+# Scratch/temporarios
+*.tmp

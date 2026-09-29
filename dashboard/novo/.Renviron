@@ -1,0 +1,12 @@
+# .Renviron — versionado no repositorio (template).
+# Cache compartilhado do renv sob a area de painéis Shiny: compilado uma vez,
+# reaproveitado por symlink por todos os painéis derivados deste template,
+# evitando recompilar arrow/duckdb por usuario/projeto (ambiente multi-tenant).
+RENV_PATHS_CACHE=/mnt/data/shared_shiny/renv-cache
+
+# Impede o renv de "transformar" a URL do PPM. O renv nao reconhece o Amazon
+# Linux 2023 como distro PPM suportada e, se deixado transformar, remove o
+# caminho /__linux__/rhel9/ e cai no repositorio de FONTE (compila arrow/duckdb
+# do zero). Com FALSE, a URL rhel9 explicita do .Rprofile e respeitada e o PPM
+# serve binarios prontos.
+RENV_CONFIG_PPM_ENABLED=FALSE

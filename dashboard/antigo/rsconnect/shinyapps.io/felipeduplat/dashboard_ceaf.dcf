@@ -5,6 +5,6 @@ account: felipeduplat
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 17494178
-bundleId:
+bundleId: 12185077
 url: https://felipeduplat.shinyapps.io/dashboard_ceaf/
 version: 1

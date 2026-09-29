@@ -1,0 +1,16 @@
+^renv$
+^renv\.lock$
+^\.Rprofile$
+^data-raw$
+^deploy$
+^docs$
+^tests$
+^\.lintr$
+^\.gitignore$
+^\.shiny-server-config$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^CLAUDE\.md$
+^ARCHITECTURE\.md$
+^CHANGELOG\.md$

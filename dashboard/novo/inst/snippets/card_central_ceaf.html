@@ -1,0 +1,49 @@
+<!--
+  Card da Central de Dashboards para o Painel de Monitoramento do CEAF 1B.
+  Colar dentro de <div class="grid" id="grid"> em central_interna.html.
+  Familia Producao e Assistencia -> classe de cor Azul Pantone 662 (fam-producao).
+
+  Conferir antes de publicar:
+  - o subpath (/centraldepaineis/ceaf_1b/) precisa bater com a regra nginx;
+  - "Atualizacao" deve refletir APP_UPDATED em R/globals.R.
+-->
+<article class="card fam-producao" data-category="producao" data-title="ceaf assistencia farmaceutica medicamentos compras precos fornecedores abc pareto gini">
+  <div class="card-header">
+    <div class="icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+        <path d="M10.5 20.5a4.95 4.95 0 0 1-7-7l7-7a4.95 4.95 0 0 1 7 7z" />
+        <path d="M8.5 8.5l7 7" />
+      </svg>
+    </div>
+    <div>
+      <div class="tag">Producao e Assistencia</div>
+      <div class="title">CEAF 1B</div>
+    </div>
+    <span class="badge">Novo</span>
+  </div>
+  <div class="card-body">
+    <div class="card-subtitle">Aquisicoes de medicamentos do Grupo 1B</div>
+    <p class="card-description">Gastos, precos, fornecedores e repasses das compras estaduais do Componente Especializado da Assistencia Farmaceutica: curva ABC, economia potencial, concentracao de mercado e previsao.</p>
+    <div class="card-stats">
+      <div class="stat">
+        <div class="stat-label">Fontes</div>
+        <div class="stat-value">3</div>
+        <div class="stat-detail">LAI, PNCP e BPS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Indicadores</div>
+        <div class="stat-value">8</div>
+        <div class="stat-detail">Em 4 grupos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Atualizacao</div>
+        <div class="stat-value">jul/2026</div>
+        <div class="stat-detail">Ultima carga</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <a href="/centraldepaineis/ceaf_1b/" class="btn-access">Acessar painel &rarr;</a>
+      <span class="card-source">Fonte: LAI, PNCP, BPS e FNS</span>
+    </div>
+  </div>
+</article>
